@@ -27,3 +27,7 @@ export function setActiveProject(projectID) {
 export function getActiveProject() {
     return activeProject;
 }
+
+const inbox = new Project("Inbox");
+addProject(inbox);
+setActiveProject(inbox.projectID);
