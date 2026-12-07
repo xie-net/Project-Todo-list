@@ -1,5 +1,6 @@
 import { Project } from "./project.js";
 import { Todo } from "./todo.js";
+import { saveProjects } from "./storage.js";
 
 import {
     addProject,
@@ -252,6 +253,7 @@ function renderActiveProject() {
 
 // Refresh the interface
 function refreshUI() {
+    saveProjects();
     renderProjects();
 
     switch (currentView) {
