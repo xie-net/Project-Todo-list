@@ -9,11 +9,16 @@ export function addProject(project) {
 }
 
 export function removeProject(projectID) {
+
     projects.forEach((project, index) => {
         if (project.projectID === projectID) {
             projects.splice(index, 1);
         }
     });
+
+    if (activeProject?.projectID === projectID) {
+        activeProject = null;
+    };
 }
 
 export function getProjects() {
@@ -21,8 +26,13 @@ export function getProjects() {
 }
 
 export function setActiveProject(projectID) {
-    activeProject = projects.find(project => project.projectID === projectID);
+    const foundProject = projects.find(project => project.projectID === projectID);
+
+    if (foundProject) {
+        activeProject = foundProject;
+    }
 }
+
 
 export function getActiveProject() {
     return activeProject;
