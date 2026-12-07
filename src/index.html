@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus | Task Manager</title>
+</head>
+<body>
+
+    <div id="app">
+
+        <!-- Sidebar -->
+        <aside id="sidebar">
+            <h1 class="logo">Focus.</h1>
+            <p class="tagline">Make every day count.</p>
+
+            <nav id="navigation">
+                <button id="overview-btn">Overview</button>
+                <button id="all-tasks-btn">My Tasks</button>
+                <button id="projects-btn">Projects</button>
+            </nav>
+
+            <section class="sidebar-projects">
+                <h2>My Projects</h2>
+
+                <div id="project-list"></div>
+
+                <button id="add-project-btn">
+                    + New Project
+                </button>
+            </section>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="content">
+
+            <!-- Overview -->
+            <section id="overview-view">
+
+                <header class="page-header">
+                    <div>
+                        <h1>Overview</h1>
+                        <p>Here's what you have going on.</p>
+                    </div>
+                </header>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <p>Total Tasks</p>
+                        <h2 id="total-tasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>In Progress</p>
+                        <h2 id="in-progress-tasks">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Completed</p>
+                        <h2 id="completed-tasks">0</h2>
+                    </div>
+
+                </div>
+
+                <!-- Project Cards -->
+                <section class="dashboard-section">
+                    <h2>Your Projects</h2>
+                    <div id="overview-projects" class="project-grid"></div>
+                </section>
+
+                <!-- Upcoming Tasks -->
+                <section class="dashboard-section">
+                    <h2>Upcoming Tasks</h2>
+                    <div id="upcoming-tasks" class="task-list"></div>
+                </section>
+
+            </section>
+
+            <!-- All Tasks -->
+            <section id="all-tasks-view" hidden>
+                <header class="page-header">
+                    <div>
+                        <h1>My Tasks</h1>
+                        <p>Manage all your tasks in one place.</p>
+                    </div>
+                </header>
+
+                <div id="all-tasks-list" class="task-list"></div>
+            </section>
+
+            <!-- All Projects -->
+            <section id="projects-view" hidden>
+                <header class="page-header">
+                    <div>
+                        <h1>Projects</h1>
+                        <p>Organize your work.</p>
+                    </div>
+
+                    <button id="new-project-btn">
+                        + New Project
+                    </button>
+                </header>
+
+                <div id="projects-grid" class="project-grid"></div>
+            </section>
+
+            <!-- Individual Project -->
+            <section id="project-view" hidden>
+                <header class="page-header">
+                    <h1 id="project-title"></h1>
+
+                    <div class="project-actions">
+                        <button id="rename-project-btn">Rename</button>
+                        <button id="delete-project-btn">Delete</button>
+                        <button id="add-task-btn">+ New Task</button>
+                    </div>
+                </header>
+
+                <div id="project-tasks" class="task-list"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Project Dialog -->
+    <dialog id="project-dialog">
+        <form id="project-form">
+
+            <h2 id="project-dialog-title">New Project</h2>
+
+            <label for="project-name">Project Name</label>
+            <input type="text" id="project-name" required>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancel-project-btn">
+                    Cancel
+                </button>
+                <button type="submit">Save Project</button>
+            </div>
+
+        </form>
+    </dialog>
+
+    <!-- Task Dialog -->
+    <dialog id="task-dialog">
+        <form id="task-form">
+
+            <h2 id="task-dialog-title">New Task</h2>
+
+            <label for="task-title">Title</label>
+            <input type="text" id="task-title" required>
+
+            <label for="task-description">Description</label>
+            <textarea id="task-description"></textarea>
+
+            <label for="task-date">Due Date</label>
+            <input type="date" id="task-date" required>
+
+            <label for="task-priority">Priority</label>
+            <select id="task-priority">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+
+            <label for="task-status">Status</label>
+            <select id="task-status">
+                <option value="pending">Pending</option>
+                <option value="in-progress">In Progress</option>
+                <option value="completed">Completed</option>
+            </select>
+
+            <label for="task-notes">Notes</label>
+            <textarea id="task-notes"></textarea>
+
+            <div class="dialog-actions">
+                <button type="button" id="cancel-task-btn">
+                    Cancel
+                </button>
+                <button type="submit">Save Task</button>
+            </div>
+
+        </form>
+    </dialog>
+
+</body>
+</html>
